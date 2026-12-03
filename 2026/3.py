@@ -11,18 +11,15 @@ def solution (input):
     width = len(input.split()[0])
 
     for tree in trees:
-        for l in range(1, width - int(tree.imag)):
-            if tree + l in trees and tree + l * 1j in trees and tree + l + l * 1j in trees:
-                p1 += 1
-
         for r_corner in trees:
             if r_corner == tree or r_corner.imag <= tree.imag or r_corner.real < tree.real:
                 continue
             v1 = r_corner - tree
-            v2 = v1.real * 1j + -v1.imag
+            v2 = v1 * -1j
             v3 = v1 + v2
             if all(tree + v in trees for v in [v1, v2, v3]):
                 p2 += 1
+                p1 += v1.real == 0 # no rotation
 
     return p1, p2
 
