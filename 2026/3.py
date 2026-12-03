@@ -8,7 +8,6 @@ def solution (input):
             trees.add(r + c * 1j)
 
     p1, p2 = 0, 0
-    width = len(input.split()[0])
 
     for tree in trees:
         for r_corner in trees:
