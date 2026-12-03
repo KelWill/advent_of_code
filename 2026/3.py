@@ -11,7 +11,7 @@ def solution (input):
 
     for tree in trees:
         for r_corner in trees:
-            if r_corner == tree or r_corner.imag <= tree.imag or r_corner.real < tree.real:
+            if r_corner.imag <= tree.imag or r_corner.real < tree.real:
                 continue
             v1 = r_corner - tree
             v2 = v1 * -1j
