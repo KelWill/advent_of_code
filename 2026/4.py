@@ -6,8 +6,7 @@ o??v???y
 ???"""
                 
 def get_instruction_count (line):
-    prefix_len = 1
-    while True:
+    for prefix_len in range(1, len(line) + 1):
         prefix = line[:prefix_len]
         for i, c in enumerate(prefix):
             colors = "roygbv" if c == "?" else c
@@ -17,7 +16,6 @@ def get_instruction_count (line):
                     did_match_color = True
                     break
             if not did_match_color:
-                prefix_len += 1
                 break
         if did_match_color:
             return len(prefix)
